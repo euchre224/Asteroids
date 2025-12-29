@@ -24,6 +24,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
+        player_ob.update(dt)
         poslist = player_ob.triangle()
         player_ob.draw(screen, "white", poslist, LINE_WIDTH)
         pygame.display.flip()
