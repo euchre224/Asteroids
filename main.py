@@ -1,7 +1,9 @@
 import pygame
+import sys
 from player import *
+from circleshape import *
 from constants import *
-from logger import log_state
+from logger import log_state, log_event
 from asteroidfield import *
 from asteroid import *
 
@@ -40,9 +42,12 @@ def main():
         #poslist = player_ob.triangle()
         #player_ob.draw(screen, "white", poslist, LINE_WIDTH)
         updatable.update(dt)
-        # for item in drawable:
-            # poslist = item.triangle()
-            # item.draw(screen, "white", poslist, LINE_WIDTH)
+        for asteroid in asteroids:
+            collision_check = player_ob.collides_with(asteroid)
+            if collision_check == True:
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         poslist = player_ob.triangle()
         for item in drawable:
             item.draw(screen, "white", poslist, LINE_WIDTH)
