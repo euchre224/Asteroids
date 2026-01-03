@@ -35,6 +35,7 @@ def main():
     player_ob = Player(x, y)
     AF_ob = AsteroidField()
 
+
     while screen:
         log_state()
         for event in pygame.event.get():
@@ -51,6 +52,13 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                collision_check = shot.collides_with(asteroid)
+                if collision_check == True:
+                    log_event("asteroid_shot")
+                    pygame.sprite.Sprite.kill(shot)
+                    pygame.sprite.Sprite.kill(asteroid)
+        
         poslist = player_ob.triangle()
         for item in drawable:
             item.draw(screen, "white", poslist, LINE_WIDTH)
