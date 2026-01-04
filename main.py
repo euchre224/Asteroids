@@ -56,8 +56,8 @@ def main():
                 collision_check = shot.collides_with(asteroid)
                 if collision_check == True:
                     log_event("asteroid_shot")
-                    pygame.sprite.Sprite.kill(shot)
-                    pygame.sprite.Sprite.kill(asteroid)
+                    shot.kill()
+                    asteroid.split()
         
         poslist = player_ob.triangle()
         for item in drawable:
